@@ -1,23 +1,30 @@
 {
   "name": "robofriends",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "homepage": "https://nigelmarshal.github.io/searchforrobofriends/",
-  "dependencies": {
-    "react": "^16.3.2",
-    "react-dom": "^16.3.2",
-    "react-scripts": "1.1.4",
-    "tachyons": "^4.9.1"
-  },
+  "type": "module",
+  "homepage": "https://www.nigelmarshal.com/searchforrobofriends/",
   "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "deploy": "gh-pages -d build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tachyons": "^4.12.0"
   },
   "devDependencies": {
-    "gh-pages": "^1.1.0"
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@vitejs/plugin-react": "^6.4.0",
+    "gh-pages": "^6.3.0",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

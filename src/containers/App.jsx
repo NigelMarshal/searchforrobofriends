@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import CardList from '../components/CardList';
 import SearchBox from '../components/SearchBox'
 import Scroll from '../components/Scroll'
@@ -10,14 +10,19 @@ class App extends Component {
 		super()
 		this.state = {
 			robots: [],
-			searchfield: ''
+			searchfield: '',
+			failed: false
 		}
 	}
 
 	componentDidMount(){
 		fetch('https://jsonplaceholder.typicode.com/users')
-		.then(response=> response.json())
-		.then(users => this.setState({robots: users}));
+		.then(response=> {
+			if (!response.ok) throw new Error(`The robot list answered ${response.status}`);
+			return response.json();
+		})
+		.then(users => this.setState({robots: users}))
+		.catch(() => this.setState({failed: true}));
 		}
 
 
@@ -26,20 +31,20 @@ class App extends Component {
 	}
 
 	render() {
-		const {robots, searchfield } = this.state;
+		const {robots, searchfield, failed } = this.state;
 		const filteredRobots = robots.filter(robot =>{
 		return robot.name.toLowerCase().includes(searchfield.toLowerCase());
 		})
    return !robots.length ?
-			 <h1>Loading</h1> :
+			 <h1>{failed ? 'Could not load the robots' : 'Loading'}</h1> :
 			 (
-			<div className="tc">
+			<main className="tc">
 				<h1 className="f1">RoboFriends</h1>
 				<SearchBox searchChange={this.onSearchChange} />
 				<Scroll>
 				<CardList robots={filteredRobots}/>
 			</Scroll>
-			</div>
+			</main>
 			);
 }
 }

@@ -10,3 +10,8 @@ h1 {
 	font-weight: 200;
 	color: #0ccac4;
 }
+
+/* Below 375px the title would run off the screen. */
+h1.f1 {
+	font-size: min(3rem, 12.8vw);
+}
