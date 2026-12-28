@@ -12,8 +12,6 @@ const tachyonsWithoutOldIeLine = {
 };
 
 export default defineConfig({
-  // GitHub Pages serves the site from this subfolder.
-  base: '/searchforrobofriends/',
   plugins: [react(), tachyonsWithoutOldIeLine],
   build: { outDir: 'build' },
   test: { environment: 'jsdom' }
